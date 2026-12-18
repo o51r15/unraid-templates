@@ -1,0 +1,6 @@
+<?xml version="1.0"?>
+<CommunityApplications>
+  <Profile>Plex custom metadata providers by o51r15. tvdb-provider brings TheTVDB back to Plex, including its DVD, absolute and other episode orders. For help, open an issue on the project's GitHub page.</Profile>
+  <Icon>https://raw.githubusercontent.com/o51r15/unraid-templates/main/icon.png</Icon>
+  <WebPage>https://github.com/o51r15/unraid-templates</WebPage>
+</CommunityApplications>
