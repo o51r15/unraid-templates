@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>staticfree</Name>
+  <Repository>ghcr.io/o51r15/staticfree:latest</Repository>
+  <Registry>https://github.com/o51r15/StaticFree/pkgs/container/staticfree</Registry>
+  <Network>bridge</Network>
+  <Shell>sh</Shell>
+  <Privileged>false</Privileged>
+  <Icon>https://raw.githubusercontent.com/o51r15/unraid-templates/main/images/staticfree-icon.png</Icon>
+  <WebUI>http://[IP]:[PORT:8711]/</WebUI>
+  <Overview>A playlist manager for your Plex server, in the browser on a computer or a phone. Plex plays playlists well and is poor at editing them; StaticFree edits them through Plex's own API, so whatever it makes is an ordinary Plex playlist that every Plex app plays. Drag, sort and search with your library beside the playlist, keep a playlist sorted, move or copy songs between playlists, and build smart playlists from rules. Bring playlists in from m3u files, iTunes or Apple Music, Spotify and YouTube CSV exports, pasted watch-order lists and your other Plex servers, and send them out as m3u8, CSV or JSON. As the server owner you can work on anyone's playlists and keep copies updated for the people you share with, who can sign in themselves, Plex Home PINs included. In the background it can keep playlists in step with a folder of m3u files, take watched items out so play starts at the next one, and put items back after Sonarr, Radarr or Lidarr replace a file. Nothing changes in Plex until you press Save, and every save can be undone. After installing, open the web UI, press Sign in with Plex with the account that owns your server, and pick the server. Everything else is set in the app. Not affiliated with Plex Inc.</Overview>
+  <Support>https://github.com/o51r15/StaticFree/issues</Support>
+  <Project>https://github.com/o51r15/StaticFree</Project>
+  <TemplateURL>https://raw.githubusercontent.com/o51r15/unraid-templates/main/templates/staticfree.xml</TemplateURL>
+  <ReadMe>https://github.com/o51r15/StaticFree#readme</ReadMe>
+  <Category>MediaApp:Music MediaApp:Video Tools:Utilities</Category>
+  <ExtraSearchTerms>plex playlist playlists editor manager m3u m3u8 smart spotify itunes music</ExtraSearchTerms>
+  <Requires>A Plex Media Server and the Plex account that owns it.</Requires>
+  <Changes>1.7.1: a Help page with Report a problem (admin only; you see the summary before anything is sent, and can send it without opening a public issue). Full notes: https://github.com/o51r15/StaticFree/releases</Changes>
+  <Date>2026-12-22</Date>
+  <License>MIT</License>
+  <Screenshot>https://raw.githubusercontent.com/o51r15/unraid-templates/main/images/staticfree-screenshot.jpg</Screenshot>
+  <Config Name="Web UI port" Target="8711" Default="8711" Mode="tcp" Description="Port for the web page. Keep it on your LAN or behind a reverse proxy with HTTPS." Type="Port" Display="always" Required="true" Mask="false">8711</Config>
+  <Config Name="Config" Target="/config" Default="/mnt/user/appdata/staticfree" Mode="rw" Description="Settings, your Plex sign-in and playlist history. Keep this." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/staticfree</Config>
+  <Config Name="Playlist files folder" Target="/playlists" Default="" Mode="rw" Description="Optional. A share with .m3u/.m3u8 files to keep in step with Plex, for example /mnt/user/music/playlists. Then set /playlists as the folder in StaticFree's Automation page. PUID needs to be able to read it, and write it to write playlists out." Type="Path" Display="always" Required="false" Mask="false"></Config>
+  <Config Name="PUID" Target="PUID" Default="99" Mode="" Description="User id the app runs as. 99 is Unraid's nobody, which owns your shares." Type="Variable" Display="advanced" Required="true" Mask="false">99</Config>
+  <Config Name="PGID" Target="PGID" Default="100" Mode="" Description="Group id the app runs as. 100 is Unraid's users group." Type="Variable" Display="advanced" Required="true" Mask="false">100</Config>
+</Container>
