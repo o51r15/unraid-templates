@@ -15,4 +15,8 @@ Install them from the Apps tab in Unraid.
 
 Setup, settings and troubleshooting are in each project's README and wiki. For problems, open an issue on that project.
 
+## Related projects
+
+More tools for Plex, Sonarr, Radarr and home servers are on [projects.sickbot.org](https://projects.sickbot.org/).
+
 Not affiliated with Plex Inc. or TheTVDB.
