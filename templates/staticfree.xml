@@ -16,8 +16,8 @@
   <Category>MediaApp:Music MediaApp:Video Tools:Utilities</Category>
   <ExtraSearchTerms>plex playlist playlists editor manager m3u m3u8 smart spotify itunes music</ExtraSearchTerms>
   <Requires>A Plex Media Server and the Plex account that owns it.</Requires>
-  <Changes>1.7.1: a Help page with Report a problem (admin only; you see the summary before anything is sent, and can send it without opening a public issue). Full notes: https://github.com/o51r15/StaticFree/releases</Changes>
-  <Date>2026-12-22</Date>
+  <Changes>1.7.2: security fixes (escaped show titles in the editor, stricter sign-in checks, smart playlist links, PIN try limit, owner-only database). Everyone on 1.7.1 should update. Full notes: https://github.com/o51r15/StaticFree/releases</Changes>
+  <Date>2026-12-28</Date>
   <License>MIT</License>
   <Screenshot>https://raw.githubusercontent.com/o51r15/unraid-templates/main/images/staticfree-screenshot.jpg</Screenshot>
   <Config Name="Web UI port" Target="8711" Default="8711" Mode="tcp" Description="Port for the web page. Keep it on your LAN or behind a reverse proxy with HTTPS." Type="Port" Display="always" Required="true" Mask="false">8711</Config>
