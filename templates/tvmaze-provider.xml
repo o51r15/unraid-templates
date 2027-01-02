@@ -1,0 +1,37 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>tvmaze-provider</Name>
+  <Repository>ghcr.io/o51r15/tvmaze-provider:latest</Repository>
+  <Registry>https://github.com/o51r15/TVmaze-Provider/pkgs/container/tvmaze-provider</Registry>
+  <Network>bridge</Network>
+  <Shell>bash</Shell>
+  <Privileged>false</Privileged>
+  <Icon>https://raw.githubusercontent.com/o51r15/unraid-templates/main/images/tvmaze-provider-icon.png</Icon>
+  <WebUI>http://[IP]:[PORT:8082]/health</WebUI>
+  <Overview>TVmaze as a Plex custom metadata provider for TV shows, with no API key needed. It serves TVmaze's shows, seasons and episodes to Plex: titles, summaries, air dates, cast and crew, posters, backgrounds, season posters and episode stills. Each show lists aired order plus any alternate episode list TVmaze has for it, such as a DVD release order, in Plex's own Edit, Advanced, Episode ordering menu, and you pick one per show. TVmaze has no absolute order; for that, see tvdb-provider. Shows match by title or by TVmaze, TheTVDB or IMDb id, keep their matches from other agents, and carry their IMDb and TheTVDB ids for Seerr, Kometa and Tautulli. fanart.tv artwork is optional with a free key. A Plex token adds theme songs and Plex's ratings, and a TMDB key adds taglines and TMDB's ratings; with either, Fix Match can also offer TMDB's or Plex's results for shows TVmaze doesn't have. After installing, in Plex go to Settings, Metadata Agents, Add Provider, and enter http://[your Unraid IP]:8082/tvmaze. Then add an agent with it as the primary provider and pick that agent in the TV library's Advanced settings. The port is 8082 so it can run next to tvdb-provider on 8081. Data from TVmaze under CC BY-SA 4.0. Not affiliated with Plex Inc., TVmaze, fanart.tv or TMDB. This product uses the TMDB API but is not endorsed or certified by TMDB.</Overview>
+  <Support>https://github.com/o51r15/TVmaze-Provider/issues</Support>
+  <Project>https://github.com/o51r15/TVmaze-Provider</Project>
+  <TemplateURL>https://raw.githubusercontent.com/o51r15/unraid-templates/main/templates/tvmaze-provider.xml</TemplateURL>
+  <ReadMe>https://github.com/o51r15/TVmaze-Provider#readme</ReadMe>
+  <Category>MediaApp:Video Tools:Utilities</Category>
+  <ExtraSearchTerms>plex tvmaze tv maze metadata provider agent episode order dvd fanart tmdb</ExtraSearchTerms>
+  <Requires>Plex Media Server 1.43.0 or later. No API key needed.</Requires>
+  <Changes>1.2.1: fixes seasons matched to the wrong show, titles with a country tag such as "Shameless (US)" finding nothing, and season posters that never reached Plex; adds a repair script for seasons that never matched. Full notes: https://github.com/o51r15/TVmaze-Provider/releases</Changes>
+  <Date>2026-12-10</Date>
+  <License>MIT</License>
+  <Config Name="Provider port" Target="8082" Default="8082" Mode="tcp" Description="Port Plex connects to. The provider is at http://[IP]:[PORT]/tvmaze. Keep it on your LAN." Type="Port" Display="always" Required="true" Mask="false">8082</Config>
+  <Config Name="fanart.tv API key" Target="FANART_API_KEY" Default="" Mode="" Description="Optional. A free key from https://fanart.tv adds its posters, backgrounds, logos and square art." Type="Variable" Display="always" Required="false" Mask="true"></Config>
+  <Config Name="TMDB API key" Target="TMDB_API_KEY" Default="" Mode="" Description="Optional. A free TMDB v3 API key or v4 read access token (themoviedb.org, Settings, API). Adds taglines and TMDB's ratings, and lets Fix Match offer TMDB's results for shows TVmaze doesn't have." Type="Variable" Display="always" Required="false" Mask="true"></Config>
+  <Config Name="Plex token" Target="PLEX_TOKEN" Default="" Mode="" Description="Optional. Your Plex account token. Adds theme songs and Plex's ratings, and lets Fix Match offer Plex's own results. It is your account's credential: keep this provider's port on your LAN." Type="Variable" Display="always" Required="false" Mask="true"></Config>
+  <Config Name="TVmaze Premium user" Target="TVMAZE_API_USER" Default="" Mode="" Description="Optional, for TVmaze Premium members only. Set both the user and the key, or neither." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+  <Config Name="TVmaze Premium key" Target="TVMAZE_API_KEY" Default="" Mode="" Description="Optional, for TVmaze Premium members only. Nothing needs it." Type="Variable" Display="advanced" Required="false" Mask="true"></Config>
+  <Config Name="Fix Match sources" Target="TVMAZE_FALLBACK" Default="tmdb,plex" Mode="" Description="Where Fix Match looks when TVmaze has nothing sure, in order: tmdb,plex, plex,tmdb, tmdb, plex or off. A source without its key is skipped." Type="Variable" Display="advanced" Required="false" Mask="false">tmdb,plex</Config>
+  <Config Name="Full orders only" Target="TVMAZE_FULL_ORDERS_ONLY" Default="false" Mode="" Description="true only lists an alternate episode order if it has every released episode." Type="Variable" Display="advanced" Required="false" Mask="false">false</Config>
+  <Config Name="Specials" Target="TVMAZE_INCLUDE_SPECIALS" Default="true" Mode="" Description="Put specials in season 0, numbered by air date. false if that numbering gets in the way of your season 0 files." Type="Variable" Display="advanced" Required="false" Mask="false">true</Config>
+  <Config Name="Episode people" Target="TVMAZE_EPISODE_PEOPLE" Default="true" Mode="" Description="Guest stars, directors and writers on every episode. One extra TVmaze call per episode the first time, then cached. false saves those calls." Type="Variable" Display="advanced" Required="false" Mask="false">true</Config>
+  <Config Name="Cache folder" Target="/data" Default="/mnt/user/appdata/tvmaze-provider" Mode="rw" Description="Used only when Cache file is set. The container runs as uid 1000, so if the log says the folder isn't writable, run: chown 1000:1000 /mnt/user/appdata/tvmaze-provider" Type="Path" Display="advanced" Required="false" Mask="false">/mnt/user/appdata/tvmaze-provider</Config>
+  <Config Name="Cache file" Target="TVMAZE_CACHE_FILE" Default="" Mode="" Description="Optional. Set to /data/cache.db to keep the cache across restarts and updates. Empty keeps it in memory only." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+  <Config Name="Send IMDb id" Target="TVMAZE_GUID_IMDB" Default="true" Mode="" Description="Send each show's IMDb id to Plex, for Seerr, Kometa and similar tools." Type="Variable" Display="advanced" Required="false" Mask="false">true</Config>
+  <Config Name="Send TheTVDB id" Target="TVMAZE_GUID_TVDB" Default="true" Mode="" Description="Send each show's TheTVDB id to Plex." Type="Variable" Display="advanced" Required="false" Mask="false">true</Config>
+  <Config Name="Log level" Target="TVMAZE_LOG_LEVEL" Default="INFO" Mode="" Description="INFO, or DEBUG to log every request Plex sends." Type="Variable" Display="advanced" Required="false" Mask="false">INFO</Config>
+</Container>
