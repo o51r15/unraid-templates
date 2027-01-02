@@ -1,0 +1,39 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>inspectarr</Name>
+  <Repository>ghcr.io/o51r15/inspectarr:latest</Repository>
+  <Registry>https://github.com/o51r15/inspectarr/pkgs/container/inspectarr</Registry>
+  <Branch>
+    <Tag>latest</Tag>
+    <TagDescription>Stable release</TagDescription>
+  </Branch>
+  <Branch>
+    <Tag>dev</Tag>
+    <TagDescription>Development build (latest commit to main)</TagDescription>
+  </Branch>
+  <Network>bridge</Network>
+  <Shell>bash</Shell>
+  <Privileged>false</Privileged>
+  <Icon>https://raw.githubusercontent.com/o51r15/unraid-templates/main/images/inspectarr-icon.png</Icon>
+  <WebUI>http://[IP]:[PORT:8585]/</WebUI>
+  <Overview>Torrent watchdog for Sonarr, Radarr and Lidarr. Catches bad downloads (executables, suspicious file names, fakes) with rules you set, then watches, holds them for your review, or removes and blocklists them so the app grabs another release. Notifies you through ntfy, Discord, Telegram, Pushover and more. Scores your Prowlarr indexers by health and puts the healthiest first, with optional AI scoring from a local Ollama model. Web interface with sign-in; everything is kept in one data folder. Supports qBittorrent, Transmission and Deluge. After installing, open the web UI and add your download client and your Sonarr, Radarr or Lidarr there. Everything else is set in the app.</Overview>
+  <Support>https://github.com/o51r15/inspectarr/discussions</Support>
+  <Project>https://github.com/o51r15/inspectarr</Project>
+  <TemplateURL>https://raw.githubusercontent.com/o51r15/unraid-templates/main/templates/inspectarr.xml</TemplateURL>
+  <ReadMe>https://github.com/o51r15/inspectarr/wiki</ReadMe>
+  <Category>Downloaders: MediaApp:Other Tools:Utilities</Category>
+  <ExtraSearchTerms>sonarr radarr lidarr prowlarr qbittorrent transmission deluge torrent malware fake blocklist indexer ollama arr</ExtraSearchTerms>
+  <Requires>qBittorrent, Transmission or Deluge with its web interface on, and at least one of Sonarr, Radarr or Lidarr. Prowlarr is optional, for indexer scoring. Ollama is optional, for AI scoring.</Requires>
+  <Changes>3.1.1: a dry run could still carry out a deletion waiting for its retry or a hold whose timer ran out; both now wait until dry run is off. Newer base image. Full notes: https://github.com/o51r15/inspectarr/blob/main/CHANGELOG.md</Changes>
+  <Date>2027-01-01</Date>
+  <License>MIT</License>
+  <Screenshot>https://raw.githubusercontent.com/o51r15/unraid-templates/main/images/inspectarr-screenshot.jpg</Screenshot>
+  <!-- The image does not read PUID/PGID: run as Unraid's nobody:users so it can write appdata. -->
+  <ExtraParams>--user 99:100</ExtraParams>
+  <Config Name="Web UI port" Target="8585" Default="8585" Mode="tcp" Description="Port for the web page. Leave the port setting inside Inspectarr at 8585 and change this one instead. Keep it on your LAN or behind a reverse proxy with HTTPS." Type="Port" Display="always" Required="true" Mask="false">8585</Config>
+  <Config Name="Data" Target="/app/data" Default="/mnt/user/appdata/inspectarr/data" Mode="rw" Description="Everything Inspectarr keeps: settings, history, scores and backups (inspectarr.db). Keep this." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/inspectarr/data</Config>
+  <Config Name="Downloads folder" Target="/downloads" Default="" Mode="ro" Description="Optional, read-only. Your download share, for example /mnt/user/downloads, so Inspectarr can confirm a removed release is really gone from disk. It never writes here. Needs Path map below." Type="Path" Display="always" Required="false" Mask="false"></Config>
+  <Config Name="Path map" Target="INSPECTARR_PATH_MAP" Default="" Mode="" Description="Only with Downloads folder set. [path as the download client sees it]:/downloads, for example /data/torrents:/downloads. Several pairs are separated by commas." Type="Variable" Display="always" Required="false" Mask="false"></Config>
+  <Config Name="Trusted proxies" Target="INSPECTARR_TRUSTED_PROXIES" Default="" Mode="" Description="Only behind a reverse proxy (SWAG, Nginx Proxy Manager...): the number of proxies in front, usually 1. Leave empty otherwise." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+  <Config Name="Secure cookies" Target="INSPECTARR_SECURE_COOKIES" Default="" Mode="" Description="Set to 1 only when Inspectarr is always reached over HTTPS. With it set, sign-in does not work over plain http://[IP]:[PORT]." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+</Container>

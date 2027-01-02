@@ -1,6 +1,6 @@
 <?xml version="1.0"?>
 <CommunityApplications>
-  <Profile>Plex tools by o51r15. tvdb-provider brings TheTVDB back to Plex, including its DVD, absolute and other episode orders. staticfree is a playlist manager for Plex in the browser. For help, open an issue on each project's GitHub page.</Profile>
+  <Profile>Plex and home server tools by o51r15. tvdb-provider and tvmaze-provider are Plex metadata providers for TheTVDB and TVmaze, with their alternate episode orders. staticfree is a playlist manager for Plex in the browser. inspectarr is a torrent watchdog for Sonarr, Radarr and Lidarr. For help, open an issue on each project's GitHub page.</Profile>
   <Icon>https://raw.githubusercontent.com/o51r15/unraid-templates/main/icon.png</Icon>
   <WebPage>https://github.com/o51r15/unraid-templates</WebPage>
 </CommunityApplications>
